@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Clusters Technology"
+version = "1.0.0"
+id = "artifacts/clusters-tech"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25995
+
+[services.development]
+run = "pnpm --filter @workspace/clusters-tech run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/clusters-tech", "run", "build" ]
+publicDir = "artifacts/clusters-tech/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25995"
+BASE_PATH = "/"
